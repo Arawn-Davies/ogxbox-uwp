@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  TEMPLATE ONLY — not a functional manifest. Fill in Identity/Publisher and confirm each
+  capability against Milestone 0's on-console findings (docs/FEASIBILITY_SPIKE.md) before
+  relying on this. Targets Developer Mode sideloading, not Store submission — do not add
+  Store-oriented entries (age ratings, trailers, etc.) until/unless that changes.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+  IgnorableNamespaces="uap mp">
+
+  <Identity
+    Name="TODO.ogxbox-uwp-spike"
+    Publisher="CN=TODO"
+    Version="0.0.1.0" />
+
+  <Properties>
+    <DisplayName>ogxbox-uwp (spike)</DisplayName>
+    <PublisherDisplayName>TODO</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Xbox" MinVersion="10.0.0.0" MaxVersionTested="10.0.0.0" />
+  </Dependencies>
+
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="$targetentrypoint$">
+      <uap:VisualElements
+        DisplayName="ogxbox-uwp spike"
+        Description="Milestone 0 feasibility spike — not a functional emulator"
+        BackgroundColor="black"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png" />
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!--
+      TODO: confirm which of these are actually necessary and sufficient. Candidates,
+      unverified:
+        - broadFileSystemAccess (or similar) if filesystem thunks need it later — not
+          needed for Milestone 0 itself.
+      Milestone 0 needs only VirtualAlloc-class memory reservation and vectored exception
+      handling, neither of which map to an obvious documented UWP capability — whether
+      they work at all under the default capability set is itself part of what the spike
+      is testing. Do not pre-guess additional capabilities here without a documented reason.
+    -->
+  </Capabilities>
+
+</Package>
